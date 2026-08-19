@@ -237,7 +237,8 @@ function lintMarkdown (body, file) {
   if (failedCodeBlocks.length === 0) {
     if (program.verbose) {
       console.log('Markdown passed linting for '.green + file.blue.bold + '\n');
-    } else if (numFilesToParse === 0) {
+    }
+    if (numFilesToParse === 0) {
       console.log('All markdown files passed linting'.green);
     }
   } else {
