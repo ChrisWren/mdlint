@@ -30,6 +30,16 @@ describe('mdlint', function () {
       console.log.restore();
     });
 
+    it('should log a message that the linting passed if all code blocks pass validation when the verbose flag is set', function () {
+      var consoleSpy = sinon.stub(console, 'log');
+      var file = 'goodsyntax.md';
+      mdlint.__set__('program', { verbose: true });
+      mdlint.__set__('numFilesToParse', 1);
+      mdlint.__get__('lintMarkdown')(fs.readFileSync('test/fixtures/' + file, 'utf8'), file);
+      consoleSpy.secondCall.args[0].should.include('All markdown files passed linting');
+      console.log.restore();
+    });
+
     it('should log a message that the linting failed if any code block fails validation', function () {
       var consoleSpy = sinon.stub(console, 'log');
       mdlint.__get__('lintMarkdown')(fs.readFileSync('test/fixtures/syntaxerror.md', 'utf8'), 'filename.md');
